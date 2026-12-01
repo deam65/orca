@@ -100,7 +100,8 @@ export function createMainChunkBudgetGuardPlugin(): Plugin {
       assertGuardedEntryNamesAreInputs(options.input)
     },
     generateBundle(options, bundle: OutputBundle) {
-      if (this.meta.watchMode) {
+      // electron-vite dev sets NODE_ENV_ELECTRON_VITE=development with minify:false and watchMode:false unless -w is passed.
+      if (this.meta.watchMode || process.env.NODE_ENV_ELECTRON_VITE === 'development') {
         return
       }
       const chunks = Object.values(bundle).filter(
