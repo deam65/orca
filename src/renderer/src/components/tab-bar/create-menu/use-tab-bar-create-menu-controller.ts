@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
+import { useAppStore } from '@/store'
 import { useAgentLaunchPickerInventorySource } from '../../agent/use-agent-launch-picker-inventory'
 import type { AgentPickerEntry } from '../../../../../shared/agent-launch/picker/agent-launch-picker'
 import type { WindowsTerminalCapabilities } from '@/runtime/hosts/capabilities/windows-terminal-capabilities'

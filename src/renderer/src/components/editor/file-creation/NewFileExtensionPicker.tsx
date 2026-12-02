@@ -16,7 +16,6 @@ export function NewFileExtensionPicker(): JSX.Element | null {
   const [activeRequest, setActiveRequest] = useState<NewFileExtensionPickerRequest | null>(null)
   const [hasOpened, setHasOpened] = useState(false)
   const activeRequestRef = useRef<NewFileExtensionPickerRequest | null>(null)
-  activeRequestRef.current = activeRequest
 
   const resolveRequest = useCallback((selection: NewFileExtensionSelection): void => {
     const request = activeRequestRef.current
