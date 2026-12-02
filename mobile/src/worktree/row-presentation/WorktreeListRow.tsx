@@ -55,6 +55,7 @@ type Props = {
   repoIcon?: MobileRenderableRepoIcon | null
   // Grouped repo header already identifies project; omit duplicate icon/name on each row.
   hideRepo?: boolean
+  grouped?: boolean
   /** What the desktop's shared Card layout and properties show, and where identity goes. */
   cardDetails: WorktreeCardDetails
   agentActivityDisplayMode: AgentActivityDisplayMode
@@ -84,6 +85,7 @@ function WorktreeListRowComponent({
   repoColor,
   repoIcon,
   hideRepo = false,
+  grouped = false,
   cardDetails,
   agentActivityDisplayMode,
   status: rowStatus,
@@ -112,7 +114,7 @@ function WorktreeListRowComponent({
     view.botFacts?.statusLine ??
     (isFolderWorkspace ? folderMeta : item.branch.replace(/^refs\/heads\//, ''))
   const lineageDepth = Math.max(0, view.lineageDepth ?? 0)
-  const indent = projectGroupRowIndent(item, view) + lineageDepth * 18
+  const indent = projectGroupRowIndent(item, view, grouped) + lineageDepth * 18
   const count = view.lineageChildCount ?? 0
   const shouldHideRepo = hideRepo && !view.showProjectName
   const showRepoChip = cardDetails.repoInTitle && !shouldHideRepo && !isFolderWorkspace
